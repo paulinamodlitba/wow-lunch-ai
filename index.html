@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI i vardagen – WOW Lunch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --plum:       #411B38;
+      --plum-mid:   #5A2E48;
+      --mauve:      #7A4864;
+      --terra:      #C87C5C;
+      --terra-h:    #D68D6C;
+      --cream:      #FFF6F0;
+      --peach:      #FFE8E0;
+      --white:      #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--plum);
+      -webkit-font-smoothing: antialiased;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--plum) 0%, var(--plum-mid) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 90px 22px 80px;
+    }
+    .hero .label {
+      display: inline-block;
+      background: rgba(200,124,92,0.25);
+      color: var(--terra-h);
+      border: 1px solid rgba(200,124,92,0.4);
+      border-radius: 980px;
+      padding: 6px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    .hero h1 span { color: var(--terra-h); }
+    .hero p {
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--peach);
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: rgba(255,232,224,0.75);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 7px; }
+
+    /* ── Cards row ── */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 60px 0 20px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 40px 36px;
+      border: 1px solid rgba(65,27,56,0.06);
+      box-shadow: 0 4px 24px rgba(65,27,56,0.08);
+    }
+    .card .icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--plum);
+    }
+    .card p {
+      color: var(--mauve);
+      font-size: 15px;
+    }
+
+    /* ── Section headings ── */
+    section { padding: 60px 0; }
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.003em;
+      color: var(--plum);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--mauve);
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    /* ── Note box ── */
+    .note {
+      border-left: 4px solid var(--terra);
+      background: var(--cream);
+      border-radius: 0 12px 12px 0;
+      padding: 18px 24px;
+      margin-bottom: 36px;
+      font-size: 16px;
+      color: var(--plum);
+    }
+    .note strong { color: var(--terra); }
+
+    /* ── Tabs ── */
+    .tabs-wrap { margin-bottom: 60px; }
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 980px;
+      border: 1.5px solid var(--plum);
+      background: transparent;
+      color: var(--plum);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--plum);
+      color: var(--white);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Prompt list ── */
+    .prompt-list {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1px solid rgba(65,27,56,0.06);
+      box-shadow: 0 4px 24px rgba(65,27,56,0.08);
+      overflow: hidden;
+    }
+    .prompt-item {
+      padding: 26px 32px;
+      border-bottom: 1px solid var(--cream);
+    }
+    .prompt-item:last-child { border-bottom: none; }
+    .prompt-item .situation {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 8px;
+    }
+    .prompt-item .prompt-text {
+      background: var(--cream);
+      border: 1px solid rgba(65,27,56,0.08);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+      color: var(--plum);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+    .prompt-item .tip {
+      font-size: 14px;
+      color: var(--mauve);
+    }
+
+    /* ── Simulator ── */
+    .sim-card {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1px solid rgba(65,27,56,0.06);
+      box-shadow: 0 4px 24px rgba(65,27,56,0.08);
+      padding: 40px;
+    }
+    .sim-scenarios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .sim-btn {
+      padding: 10px 20px;
+      border-radius: 980px;
+      border: 1.5px solid var(--plum);
+      background: transparent;
+      color: var(--plum);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .sim-btn.active, .sim-btn:hover {
+      background: var(--plum);
+      color: var(--white);
+    }
+    .sim-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .sim-inputs label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--mauve);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .sim-inputs input, .sim-inputs select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(65,27,56,0.15);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--plum);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .sim-inputs input:focus, .sim-inputs select:focus {
+      border-color: var(--terra);
+    }
+    .sim-output-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 10px;
+    }
+    .sim-output {
+      background: var(--cream);
+      border: 1px solid rgba(65,27,56,0.1);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 14px;
+      font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+      color: var(--plum);
+      line-height: 1.65;
+      white-space: pre-wrap;
+      min-height: 120px;
+      margin-bottom: 18px;
+    }
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .sim-copy {
+      padding: 12px 28px;
+      border-radius: 980px;
+      border: none;
+      background: var(--terra);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .sim-copy:hover { background: var(--terra-h); transform: scale(1.02); }
+    .sim-copy.copied { background: #5A8A5A; }
+    .sim-open {
+      padding: 12px 28px;
+      border-radius: 980px;
+      border: 1.5px solid var(--plum);
+      background: transparent;
+      color: var(--plum);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.18s;
+    }
+    .sim-open:hover { background: var(--plum); color: var(--white); }
+
+    /* ── Steps ── */
+    .steps { display: flex; flex-direction: column; gap: 24px; }
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--terra-h));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-body h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--plum);
+      margin-bottom: 4px;
+    }
+    .step-body p { font-size: 15px; color: var(--mauve); }
+
+    /* ── Discussion questions ── */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .q-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 28px;
+      border: 1px solid rgba(65,27,56,0.06);
+      box-shadow: 0 4px 16px rgba(65,27,56,0.07);
+    }
+    .q-card .q-num {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--terra-h));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .q-card p {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--plum);
+      line-height: 1.5;
+    }
+
+    /* ── Dark CTA block ── */
+    .cta-block {
+      background: linear-gradient(135deg, var(--plum), var(--plum-mid));
+      border-radius: 18px;
+      padding: 60px 48px;
+      text-align: center;
+      color: var(--white);
+      margin: 0 0 60px;
+    }
+    .cta-block h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .cta-block p {
+      color: var(--peach);
+      font-size: 17px;
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 980px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.18s;
+    }
+    .btn-terra {
+      background: var(--terra);
+      color: var(--white);
+    }
+    .btn-terra:hover { background: var(--terra-h); transform: scale(1.02); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: var(--white);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    /* ── Footer ── */
+    footer {
+      background: linear-gradient(135deg, var(--plum), var(--plum-mid));
+      color: var(--peach);
+      text-align: center;
+      padding: 40px 22px;
+      font-size: 15px;
+    }
+    footer a { color: var(--terra-h); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .hero { padding: 60px 22px 50px; }
+      .cta-block { padding: 40px 24px; }
+      .card { padding: 28px 24px; }
+      .prompt-item { padding: 20px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="label">WOW-lunchen · Stockholm</div>
+  <h1>Gör AI till en<br><span>superkraft i livet</span></h1>
+  <p>Hur du använder AI för att synas, nätverka och ta plats.</p>
+  <div class="hero-meta">
+    <span>⏱ 10–15 min presentation</span>
+    <span>💬 Diskussionsfrågor för bordet</span>
+    <span>🛠 Prova direkt</span>
+  </div>
+</div>
+
+<!-- ═══════════ INTRO CARDS ═══════════ -->
+<div class="container">
+  <div class="cards-row">
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>Vad är AI egentligen?</h3>
+      <p>AI (artificiell intelligens) är ett datorprogram som kan förstå text, bilder och frågor – och svara på ett mänskligt sätt. Du pratar med det som du pratar med en person.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Du har förmodligen redan använt det</h3>
+      <p>Har du översatt en text med telefonen? Googlar du svar på frågor? Då är du redan van vid liknande teknik. AI är ett steg till – du kan ställa egna frågor och få personliga svar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PROMPT EXAMPLES (TABS) ═══════════ -->
+<div class="container">
+  <section>
+    <h2 class="section-title">Vad kan du be AI om?</h2>
+    <p class="section-sub">Konkreta prompter du kan kopiera rakt in i Claude eller ChatGPT. Byt ut texten i [hakparentes] mot din egen information.</p>
+
+    <div class="tabs-wrap">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="showTab('jobb')">Jobbsökning</button>
+        <button class="tab-btn" onclick="showTab('natverk')">Nätverk & kontakter</button>
+        <button class="tab-btn" onclick="showTab('svenska')">Professionell svenska</button>
+      </div>
+
+      <!-- JOBB -->
+      <div class="tab-panel active" id="tab-jobb">
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="situation">📎 Matcha din profil mot jobbet</div>
+            <div class="prompt-text">Här är min CV och den här jobbannonsen. Analysera hur väl min bakgrund matchar rollen, identifiera mina starkaste argument, och berätta vad jag bör lyfta fram i brevet. [ladda upp CV + klistra in annonsen]</div>
+            <div class="tip">💡 Ladda upp din CV som fil direkt i Claude eller ChatGPT – AI läser och analyserar hela dokumentet.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">Översätt din erfarenhet till svenska arbetsmarknaden</div>
+            <div class="prompt-text">Jag har jobbat som [yrke] i [land] och vill beskriva min erfarenhet på ett sätt som svenska arbetsgivare förstår och värdesätter. Hjälp mig formulera min roll, mitt ansvar och mina resultat med rätt svensk terminologi.</div>
+            <div class="tip">💡 Din erfarenhet är värdefull – det handlar om att kommunicera den på rätt sätt.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">📎 Personligt brev från jobbannonsen</div>
+            <div class="prompt-text">Här är jobbannonsen. Min bakgrund är [din bakgrund]. Skriv ett personligt brev som direkt svarar på vad de söker – professionellt, konkret och utan klichéer. [klistra in jobbannonsen]</div>
+            <div class="tip">💡 Ju mer av annonsen du ger AI, desto skarpare och mer träffsäkert blir brevet.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">Intervjuförberedelse med feedback</div>
+            <div class="prompt-text">Agera som rekryterare för rollen som [yrke]. Intervjua mig, ställ en fråga i taget och ge mig feedback på varje svar – vad var starkt, vad kan jag förbättra. Börja nu.</div>
+            <div class="tip">💡 Träna tills svaren sitter. Du kan be AI att vara snällare eller tuffare beroende på vad du behöver.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">Framtidsstrateg – vad bör jag lära mig nu?</div>
+            <div class="prompt-text">Jag har bakgrund inom [område] och vill vara attraktiv på den svenska arbetsmarknaden om tre till fem år. Vilka kompetenser och erfarenheter borde jag börja bygga redan nu, och varför?</div>
+            <div class="tip">💡 En av AI:s starka sidor: analysera trender och ge dig en personlig plan framåt.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NÄTVERK -->
+      <div class="tab-panel" id="tab-natverk">
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="situation">AI som ditt första bollplank</div>
+            <div class="prompt-text">Jag funderar på [ett problem, en fråga eller ett beslut]. Hjälp mig resonera kring olika alternativ, vad jag bör tänka på och vilka frågor jag bör ställa mig innan jag bestämmer mig.</div>
+            <div class="tip">💡 Alla har inte en chef, mentor eller kollega att fråga. AI kan vara det första steget att tänka högt med.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">LinkedIn-meddelande som faktiskt öppnas</div>
+            <div class="prompt-text">Jag vill kontakta [namn], som är [titel] på [företag]. Vi [träffades på / har gemensamma kontakter / jag beundrar deras arbete med X]. Skriv ett kort, personligt meddelande på svenska – max 3 meningar, ingen mall-känsla.</div>
+            <div class="tip">💡 Specifika meddelanden får svar. Generella ignoreras. AI hjälper dig vara specifik.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">Be om ett informationssamtal</div>
+            <div class="prompt-text">Jag vill be [person] om ett 20-minuters samtal för att lära mig mer om [bransch / roll / deras karriärväg] i Sverige. Skriv ett mejl som är genuint, konkret och lätt att säga ja till.</div>
+            <div class="tip">💡 Informationssamtal är vanliga i Sverige – och fler säger ja än man tror.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">Följ upp efter ett möte</div>
+            <div class="prompt-text">Jag träffade [namn] på [evenemang] och vi pratade om [ämne]. Skriv ett kort uppföljningsmejl som håller kontakten vid liv – personligt, inte formellt, inte säljigt.</div>
+            <div class="tip">💡 De flesta glömmer att följa upp. De som gör det syns.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVENSKA -->
+      <div class="tab-panel" id="tab-svenska">
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="situation">Förstå de oskrivna reglerna</div>
+            <div class="prompt-text">Förklara vad dessa uttryck faktiskt betyder på en svensk arbetsplats och hur jag bör förhålla mig till dem: prestigelös, självgående, högt i tak, flexibel, tar egna initiativ.</div>
+            <div class="tip">💡 Det som verkar enkelt är ofta det mest komplexa. AI kan ge dig insikten utan att du behöver fråga någon och känna dig osäker.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">📎 Skärp ett mejl eller dokument</div>
+            <div class="prompt-text">Här är ett mejl / ett utkast jag har skrivit. Behåll min röst och mitt budskap, men gör det skarpare och mer professionellt. [ladda upp eller klistra in din text]</div>
+            <div class="tip">💡 AI ändrar inte vad du menar – det förfinar hur du säger det.</div>
+          </div>
+          <div class="prompt-item">
+            <div class="situation">Ta plats i möten</div>
+            <div class="prompt-text">Ge mig 8 fraser på naturlig svenska för att lyfta en idé, hålla med, ifrågasätta artigt och avsluta ett resonemang – fraser som låter som att man är van att ta ordet.</div>
+            <div class="tip">💡 Att ha rätt fraser redo gör det lättare att hoppa in i stunden när den uppstår.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ KONVERSATIONSSIMULATOR ═══════════ -->
+<div class="container">
+  <section>
+    <h2 class="section-title">Träna en konversation</h2>
+    <p class="section-sub">Välj vad du vill öva på. Kopiera den färdiga prompten och klistra in den i Claude eller ChatGPT – så börjar träningen direkt.</p>
+
+    <div class="sim-card">
+      <div class="sim-scenarios">
+        <button class="sim-btn active" onclick="setScenario('intervju', this)">🎤 Jobbintervju</button>
+        <button class="sim-btn" onclick="setScenario('presentation', this)">👋 Presentera dig själv</button>
+        <button class="sim-btn" onclick="setScenario('chef', this)">🤝 Möte med chef</button>
+        <button class="sim-btn" onclick="setScenario('natverk', this)">🌐 Nätverksevenemang</button>
+        <button class="sim-btn" onclick="setScenario('arbetsformedlingen', this)">📞 Ring Arbetsförmedlingen</button>
+      </div>
+
+      <div class="sim-inputs" id="sim-inputs">
+        <!-- fylls av JS -->
+      </div>
+
+      <div class="sim-output-label">Din träningsprompt – kopiera och klistra in i Claude eller ChatGPT</div>
+      <div class="sim-output" id="sim-output"></div>
+
+      <div class="sim-actions">
+        <button class="sim-copy" id="sim-copy-btn" onclick="copyPrompt()">Kopiera prompt</button>
+        <a href="https://claude.ai" target="_blank" class="sim-open">Öppna Claude →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ KOMMA IGÅNG ═══════════ -->
+<div class="container">
+  <section>
+    <h2 class="section-title">Kom igång på 3 minuter</h2>
+    <p class="section-sub">Du behöver bara en telefon och en e-postadress.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Välj ett verktyg</h4>
+          <p><strong>ChatGPT</strong> (chatgpt.com) eller <strong>Claude</strong> (claude.ai) – båda är gratis att börja med. ChatGPT är mest känt, Claude är ofta bättre på svenska texter.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Skapa ett konto</h4>
+          <p>Registrera dig med din e-postadress. Tar under 2 minuter. Du behöver inget kreditkort för den kostnadsfria versionen.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Ställ din första fråga</h4>
+          <p>Skriv precis som du skulle skriva till en kompis – på svenska, ditt modersmål, eller engelska. Det spelar ingen roll. Testa ett av exemplen ovan!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ DISKUSSIONSFRÅGOR ═══════════ -->
+<div class="container">
+  <section>
+    <h2 class="section-title">Diskussionsfrågor till bordet</h2>
+    <p class="section-sub">Använd de här frågorna under lunchen – inga rätta eller fel svar, bara äkta samtal.</p>
+    <div class="questions-grid">
+      <div class="q-card">
+        <div class="q-num">1</div>
+        <p>Hur använder du AI idag – i jobbet, hemma eller för att lära dig svenska?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-num">2</div>
+        <p>Vad oroar dig mest med AI? Vad gör dig mest nyfiken?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-num">3</div>
+        <p>Kan du dela ett tillfälle när du fick oväntat bra hjälp – av AI eller en annan person?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-num">4</div>
+        <p>Om AI kunde hjälpa dig med en sak i ditt jobb eller vardagsliv imorgon – vad skulle det vara?</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ CTA ═══════════ -->
+<div class="container">
+  <div class="cta-block">
+    <h2>Prova nu – direkt i telefonen</h2>
+    <p>Båda verktygen är gratis att börja med. Du kan skriva på svenska, arabiska, somaliska, persiska – vilket språk du vill.</p>
+    <div class="links-row">
+      <a href="https://claude.ai" class="btn btn-terra" target="_blank">Öppna Claude</a>
+      <a href="https://chatgpt.com" class="btn btn-outline" target="_blank">Öppna ChatGPT</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p>Presenterat av <a href="https://weshouldbe.friends" target="_blank">We Should Be Friends AB</a> · Paulina Modlitba · WOW Lunch Stockholm 2026</p>
+  <p style="margin-top:8px; font-size:13px; color: rgba(255,232,224,0.55);">Det du skriver i AI-verktyg sparas av företaget bakom verktyget. Skriv inga känsliga uppgifter som personnummer, lösenord eller bankuppgifter.</p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── Simulator ──
+  const scenarios = {
+    intervju: {
+      inputs: [
+        { id: 'yrke', label: 'Vilket yrke söker du?', placeholder: 't.ex. ekonomiassistent, lärare, sjuksköterska' },
+        { id: 'niva', label: 'Hur svår intervju vill du öva på?', type: 'select', options: ['Lätt – grundfrågor', 'Medel – blandade frågor', 'Svår – tuffa följdfrågor'] }
+      ],
+      prompt: function(v) {
+        return 'Du är en erfaren rekryterare på ett svenskt företag och ska intervjua mig för en tjänst som ' + (v.yrke || '[yrke]') + '. Genomför en realistisk jobbintervju på svenska. Ställ en fråga i taget och vänta på mitt svar. När jag har svarat, ge mig kort feedback (vad var bra, vad kan förbättras) och ställ sedan nästa fråga. Svårighetsgrad: ' + (v.niva || 'Medel') + '. Börja med att hälsa mig välkommen och ställa din första fråga.';
+      }
+    },
+    presentation: {
+      inputs: [
+        { id: 'bakgrund', label: 'Din bakgrund / yrke', placeholder: 't.ex. ekonom med 5 års erfarenhet' },
+        { id: 'mal', label: 'Vad vill du uppnå med presentationen?', placeholder: 't.ex. hitta jobb, bygga nätverk' }
+      ],
+      prompt: function(v) {
+        return 'Du är en vänlig coach som hjälper mig att träna på att presentera mig själv på svenska. Min bakgrund: ' + (v.bakgrund || '[bakgrund]') + '. Mitt mål: ' + (v.mal || '[mål]') + '. Börja med att be mig presentera mig i 30 sekunder. Ge mig sedan konkret feedback: vad var tydligt, vad saknades, hur kan jag göra det starkare. Låt oss göra om det tills jag är nöjd.';
+      }
+    },
+    arbetsformedlingen: {
+      inputs: [
+        { id: 'arende', label: 'Vad gäller ditt ärende?', placeholder: 't.ex. fråga om aktivitetsstöd, anmäla ett nytt jobb' }
+      ],
+      prompt: function(v) {
+        return 'Du spelar rollen som en handläggare på Arbetsförmedlingen i Sverige. Jag vill träna på att ringa och prata om: ' + (v.arende || '[ärende]') + '. Svara professionellt men vänligt, precis som en riktig handläggare. Ställ relevanta följdfrågor. Rätta mig vänligt om jag använder fel ord på svenska. Börja med att svara i telefonen och hälsa mig välkommen.';
+      }
+    },
+    chef: {
+      inputs: [
+        { id: 'amne', label: 'Vad ska mötet handla om?', placeholder: 't.ex. lönesamtal, arbetsuppgifter, be om referens' },
+        { id: 'relation', label: 'Hur är relationen med chefen?', type: 'select', options: ['Ny chef – vi känner varandra lite', 'Etablerad relation – vi jobbar bra ihop', 'Svår situation – spänning i relationen'] }
+      ],
+      prompt: function(v) {
+        return 'Du spelar rollen som min chef på en svensk arbetsplats. Vi ska ha ett möte om: ' + (v.amne || '[ämne]') + '. Relationsdynamik: ' + (v.relation || 'Etablerad relation') + '. Genomför mötet realistiskt på svenska. Ställ frågor, reagera naturligt. Efter mötet, ge mig feedback på hur jag formulerade mig och vad jag kan tänka på till nästa gång.';
+      }
+    },
+    natverk: {
+      inputs: [
+        { id: 'event', label: 'Vilken typ av evenemang?', placeholder: 't.ex. WOW-lunch, branschevent, karriärmässa' },
+        { id: 'mal2', label: 'Vem vill du helst träffa?', placeholder: 't.ex. någon inom HR, en chef på ett teknikföretag' }
+      ],
+      prompt: function(v) {
+        return 'Du spelar rollen som olika personer på ett nätverksevenemang (' + (v.event || 'WOW-lunch') + '). Simulera korta naturliga samtal på svenska med mig. Jag vill öva på att presentera mig, ställa intressanta frågor och avsluta samtal på ett bra sätt. Jag vill helst träffa: ' + (v.mal2 || 'relevanta kontakter') + '. Spela en person i taget. Ge mig feedback efter varje samtal och fråga om jag vill öva på nästa person.';
+      }
+    },
+    vard: {
+      inputs: [
+        { id: 'besok', label: 'Varför kontaktar du vården?', placeholder: 't.ex. boka tid, berätta om symptom, fråga om recept' }
+      ],
+      prompt: function(v) {
+        return 'Du spelar rollen som receptionist eller läkare på en svensk vårdcentral. Jag vill träna på att kommunicera med vården på svenska om: ' + (v.besok || '[ärende]') + '. Svara realistiskt och professionellt. Om jag säger något oklart, fråga om förtydligande. Rätta mig vänligt om jag använder fel ord. Börja med att hälsa mig välkommen.';
+      }
+    }
+  };
+
+  var currentScenario = 'intervju';
+
+  function setScenario(id, btn) {
+    currentScenario = id;
+    document.querySelectorAll('.sim-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderInputs();
+    updatePrompt();
+  }
+
+  function renderInputs() {
+    var s = scenarios[currentScenario];
+    var container = document.getElementById('sim-inputs');
+    while (container.firstChild) { container.removeChild(container.firstChild); }
+
+    s.inputs.forEach(function(inp) {
+      var wrapper = document.createElement('div');
+
+      var label = document.createElement('label');
+      label.setAttribute('for', inp.id);
+      label.textContent = inp.label;
+      wrapper.appendChild(label);
+
+      var field;
+      if (inp.type === 'select') {
+        field = document.createElement('select');
+        field.id = inp.id;
+        field.addEventListener('change', updatePrompt);
+        inp.options.forEach(function(opt) {
+          var o = document.createElement('option');
+          o.textContent = opt;
+          field.appendChild(o);
+        });
+      } else {
+        field = document.createElement('input');
+        field.type = 'text';
+        field.id = inp.id;
+        field.placeholder = inp.placeholder;
+        field.addEventListener('input', updatePrompt);
+      }
+      wrapper.appendChild(field);
+      container.appendChild(wrapper);
+    });
+  }
+
+  function getValues() {
+    var s = scenarios[currentScenario];
+    var v = {};
+    s.inputs.forEach(function(inp) {
+      var el = document.getElementById(inp.id);
+      v[inp.id] = el ? el.value.trim() : '';
+    });
+    return v;
+  }
+
+  function updatePrompt() {
+    var s = scenarios[currentScenario];
+    document.getElementById('sim-output').textContent = s.prompt(getValues());
+  }
+
+  function copyPrompt() {
+    var text = document.getElementById('sim-output').textContent;
+    navigator.clipboard.writeText(text).then(function() {
+      var btn = document.getElementById('sim-copy-btn');
+      btn.textContent = 'Kopierad!';
+      btn.classList.add('copied');
+      setTimeout(function() {
+        btn.textContent = 'Kopiera prompt';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  renderInputs();
+  updatePrompt();
+</script>
+
+</body>
+</html>
