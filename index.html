@@ -202,6 +202,37 @@
       color: var(--mauve);
     }
 
+    /* ── Insight cards ── */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .insight-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid rgba(65,27,56,0.06);
+      box-shadow: 0 4px 16px rgba(65,27,56,0.07);
+    }
+    .insight-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--plum);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .insight-card .insight-prompt {
+      background: var(--cream);
+      border: 1px solid rgba(65,27,56,0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+      color: var(--mauve);
+      line-height: 1.55;
+    }
+
     /* ── Simulator ── */
     .sim-card {
       background: var(--white);
@@ -449,12 +480,12 @@
 <!-- ═══════════ HERO ═══════════ -->
 <div class="hero">
   <div class="label">WOW-lunchen · Stockholm</div>
-  <h1>Gör AI till en<br><span>superkraft i livet</span></h1>
-  <p>Hur du använder AI för att synas, nätverka och ta plats.</p>
+  <h1>AI som karriärcoach,<br><span>mentor och dörröppnare</span></h1>
+  <p>Konkreta sätt att använda AI för att hitta möjligheter, bygga nätverk och ta nästa steg i arbetslivet.</p>
   <div class="hero-meta">
-    <span>⏱ 10–15 min presentation</span>
-    <span>💬 Diskussionsfrågor för bordet</span>
-    <span>🛠 Prova direkt</span>
+    <span>⏱ 10 prompter att testa direkt</span>
+    <span>🎤 Träna konversationer med AI</span>
+    <span>🚀 Gratis att börja</span>
   </div>
 </div>
 
@@ -462,29 +493,59 @@
 <div class="container">
   <div class="cards-row">
     <div class="card">
-      <div class="icon">🤖</div>
-      <h3>Vad är AI egentligen?</h3>
-      <p>AI (artificiell intelligens) är ett datorprogram som kan förstå text, bilder och frågor – och svara på ett mänskligt sätt. Du pratar med det som du pratar med en person.</p>
+      <div class="icon">👩‍💼</div>
+      <h3>Din karriärcoach</h3>
+      <p>AI kan hjälpa dig att förstå jobbannonser, förbereda intervjuer, synliggöra din erfarenhet och planera nästa steg. Inte för att du saknar kompetens – utan för att din kompetens ska bli lättare att se.</p>
     </div>
     <div class="card">
-      <div class="icon">📱</div>
-      <h3>Du har förmodligen redan använt det</h3>
-      <p>Har du översatt en text med telefonen? Googlar du svar på frågor? Då är du redan van vid liknande teknik. AI är ett steg till – du kan ställa egna frågor och få personliga svar.</p>
+      <div class="icon">🤝</div>
+      <h3>Ditt första bollplank</h3>
+      <p>Alla har inte en chef, mentor eller kollega att fråga. AI kan hjälpa dig att resonera kring beslut, förbereda viktiga samtal och förstå arbetslivets oskrivna regler.</p>
     </div>
   </div>
+</div>
+
+<!-- ═══════════ FRÅGA DET DU ALDRIG VÅGAT FRÅGA ═══════════ -->
+<div class="container">
+  <section>
+    <h2 class="section-title">Fråga det du aldrig vågat fråga</h2>
+    <p class="section-sub">AI kan hjälpa dig att förstå sådant som ofta tas för givet: koderna, uttrycken och förväntningarna i arbetslivet.</p>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <h4>Vad menar arbetsgivaren egentligen?</h4>
+        <div class="insight-prompt">Förklara vad arbetsgivaren menar med orden självgående, prestigelös, flexibel och högt i tak. Vad förväntas av mig i praktiken?</div>
+      </div>
+      <div class="insight-card">
+        <h4>Hur fungerar svensk arbetskultur?</h4>
+        <div class="insight-prompt">Jag har arbetat i [land/bransch]. Vilka skillnader i arbetskultur bör jag känna till när jag arbetar i Sverige?</div>
+      </div>
+      <div class="insight-card">
+        <h4>Hur bygger jag nätverk?</h4>
+        <div class="insight-prompt">Jag vill bygga ett professionellt nätverk inom [bransch]. Ge mig fem konkreta steg jag kan ta den här månaden.</div>
+      </div>
+      <div class="insight-card">
+        <h4>Hur presenterar jag min erfarenhet?</h4>
+        <div class="insight-prompt">Jag har erfarenhet från [land/bransch]. Hjälp mig beskriva den på ett sätt som svenska arbetsgivare förstår och värdesätter.</div>
+      </div>
+      <div class="insight-card">
+        <h4>Vad borde jag fråga på intervjun?</h4>
+        <div class="insight-prompt">Jag ska på intervju för rollen [roll]. Vilka frågor borde jag ställa för att förstå arbetsplatsen och rollen bättre?</div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- ═══════════ PROMPT EXAMPLES (TABS) ═══════════ -->
 <div class="container">
   <section>
-    <h2 class="section-title">Vad kan du be AI om?</h2>
-    <p class="section-sub">Konkreta prompter du kan kopiera rakt in i Claude eller ChatGPT. Byt ut texten i [hakparentes] mot din egen information.</p>
+    <h2 class="section-title">10 sätt att använda AI redan idag</h2>
+    <p class="section-sub">Konkreta exempel du kan testa direkt i Claude eller ChatGPT. Anpassa texten efter din egen situation.</p>
 
     <div class="tabs-wrap">
       <div class="tab-buttons">
         <button class="tab-btn active" onclick="showTab('jobb')">Jobbsökning</button>
         <button class="tab-btn" onclick="showTab('natverk')">Nätverk & kontakter</button>
-        <button class="tab-btn" onclick="showTab('svenska')">Professionell svenska</button>
+        <button class="tab-btn" onclick="showTab('svenska')">Ta plats i arbetslivet</button>
       </div>
 
       <!-- JOBB -->
@@ -602,7 +663,7 @@
 <div class="container">
   <section>
     <h2 class="section-title">Kom igång på 3 minuter</h2>
-    <p class="section-sub">Du behöver bara en telefon och en e-postadress.</p>
+    <p class="section-sub">Det krävs inte mycket för att börja experimentera. Välj ett verktyg, testa en prompt och se vad som händer.</p>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
